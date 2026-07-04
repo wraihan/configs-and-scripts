@@ -1,88 +1,82 @@
-<domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
+<domain type="kvm">
   <name>freedos</name>
   <metadata>
     <libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0">
       <libosinfo:os id="http://freedos.org/freedos/1.3"/>
     </libosinfo:libosinfo>
   </metadata>
-  <memory unit='KiB'>262144</memory>
-  <currentMemory unit='KiB'>262144</currentMemory>
-  <vcpu placement='static'>4</vcpu>
+  <memory>1048576</memory>
+  <currentMemory>1048576</currentMemory>
+  <vcpu>2</vcpu>
   <os>
-    <type arch='x86_64' machine='pc-i440fx-11.0'>hvm</type>
-    <bootmenu enable='yes'/>
+    <type arch="x86_64" machine="pc-i440fx-11.0">hvm</type>
   </os>
   <features>
     <acpi/>
     <apic/>
-    <vmport state='off'/>
+    <vmport state="off"/>
   </features>
-  <cpu mode='host-passthrough' check='none' migratable='off'/>
-  <clock offset='utc'>
-    <timer name='rtc' tickpolicy='catchup'/>
-    <timer name='pit' tickpolicy='delay'/>
-    <timer name='hpet' present='no'/>
+  <cpu mode="host-passthrough"/>
+  <clock offset="utc">
+    <timer name="rtc" tickpolicy="catchup"/>
+    <timer name="pit" tickpolicy="delay"/>
+    <timer name="hpet" present="no"/>
   </clock>
-  <on_poweroff>destroy</on_poweroff>
-  <on_reboot>restart</on_reboot>
-  <on_crash>destroy</on_crash>
   <pm>
-    <suspend-to-mem enabled='no'/>
-    <suspend-to-disk enabled='no'/>
+    <suspend-to-mem enabled="no"/>
+    <suspend-to-disk enabled="no"/>
   </pm>
   <devices>
     <emulator>/usr/bin/qemu-system-x86_64</emulator>
-    <disk type='file' device='disk'>
-      <driver name='qemu' type='qcow2' discard='unmap'/>
-      <source file='/var/lib/libvirt/images/freedos.qcow2'/>
-      <target dev='hda' bus='ide'/>
-      <boot order='2'/>
+    <disk type="file" device="disk">
+      <driver name="qemu" type="qcow2" discard="unmap"/>
+      <source file="/var/lib/libvirt/images/freedos.qcow2"/>
+      <target dev="hda" bus="ide"/>
+      <boot order="2"/>
     </disk>
-    <disk type='file' device='cdrom'>
-      <driver name='qemu' type='raw'/>
-      <source file='/var/lib/libvirt/images/FD14LIVE.iso'/>
-      <target dev='hdb' bus='ide'/>
+    <disk type="file" device="cdrom">
+      <driver name="qemu" type="raw"/>
+      <source file="/var/lib/libvirt/images/FD14LIVE.iso"/>
+      <target dev="hdb" bus="ide"/>
       <readonly/>
-      <boot order='1'/>
+      <boot order="1"/>
     </disk>
-    <controller type='pci' index='0' model='pci-root'/>
-    <controller type='ide' index='0'/>
-    <controller type='virtio-serial' index='0'/>
-    <interface type='network'>
-      <source network='default'/>
-      <model type='pcnet'/>
+    <controller type="usb" model="ich9-ehci1"/>
+    <controller type="usb" model="ich9-uhci1">
+      <master startport="0"/>
+    </controller>
+    <controller type="usb" model="ich9-uhci2">
+      <master startport="2"/>
+    </controller>
+    <controller type="usb" model="ich9-uhci3">
+      <master startport="4"/>
+    </controller>
+    <interface type="network">
+      <source network="default"/>
+      <model type="pcnet"/>
     </interface>
-    <serial type='pty'>
-      <target type='isa-serial' port='0'>
-        <model name='isa-serial'/>
-      </target>
-    </serial>
-    <console type='pty'>
-      <target type='serial' port='0'/>
-    </console>
-    <channel type='spicevmc'>
-      <target type='virtio' name='com.redhat.spice.0'/>
+    <console type="pty"/>
+    <channel type="spicevmc">
+      <target type="virtio" name="com.redhat.spice.0"/>
     </channel>
-    <input type='tablet' bus='usb'/>
-    <input type='mouse' bus='ps2'/>
-    <input type='keyboard' bus='ps2'/>
-    <graphics type='spice' autoport='yes' listen='0.0.0.0' defaultMode='secure'>
-      <listen type='address' address='0.0.0.0'/>
+    <channel type='unix'>
+      <source mode='bind'/>
+      <target type='virtio' name='org.qemu.guest_agent.0'/>
+      <address type='virtio-serial' controller='0' bus='0' port='2'/>
+    </channel>
+    <input type="tablet" bus="usb"/>
+    <graphics type="spice" autoport="yes" listen="0.0.0.0" defaultMode="secure">   
+      <listen type="address" address="0.0.0.0"/>
     </graphics>
-    <audio id='1' type='spice'/>
+    <sound model="ich6"/>
     <video>
-      <model type='qxl' ram='65536' vram='65536' vgamem='16384' heads='1' primary='yes'/>
+      <model type="qxl"/>
     </video>
-    <memballoon model='virtio'/>
+    <redirdev bus="usb" type="spicevmc"/>
+    <redirdev bus="usb" type="spicevmc"/>
   </devices>
-  <seclabel type='dynamic' model='dac' relabel='yes'>
+  <seclabel type="dynamic" model="dac" relabel="yes">
     <label>libvirt-qemu:libvirt-qemu</label>
     <imagelabel>libvirt-qemu:libvirt-qemu</imagelabel>
   </seclabel>
-  <qemu:commandline>
-    <qemu:arg value='-device'/>
-    <qemu:arg value='sb16,audiodev=audio1'/>
-    <qemu:arg value='-device'/>
-    <qemu:arg value='adlib,audiodev=audio1'/>
-  </qemu:commandline>
 </domain>
