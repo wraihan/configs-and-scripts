@@ -95,8 +95,8 @@
       <backend type="emulator"/>
     </tpm>
     <graphics type="spice" tlsPort="5900" autoport="yes" listen="0.0.0.0" defaultMode="secure">
-          <listen type="address" address="0.0.0.0"/>
-        </graphics>
+      <listen type="address" address="0.0.0.0"/>
+    </graphics>
     <sound model="ich9"/>
     <video>
       <model type="qxl"/>
