@@ -1,4 +1,4 @@
-<domain type='kvm'>
+<domain type="kvm">
   <name>windows10</name>
   <metadata>
     <libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0">
