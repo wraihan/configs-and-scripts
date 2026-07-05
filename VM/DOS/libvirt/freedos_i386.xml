@@ -9,7 +9,7 @@
   <currentMemory>1048576</currentMemory>
   <vcpu>2</vcpu>
   <os>
-    <type arch="i686" machine="pc-i440fx-11.0">hvm</type>
+    <type arch="i686" machine="pc">hvm</type>
   </os>
   <features>
     <acpi/>
