@@ -7,7 +7,6 @@ or other application using the libvirt API.
 
 <pool type='dir'>
   <name>default</name>
-  <uuid>2876e8f1-f11f-482c-ba64-9c9a16f66b6c</uuid>
   <capacity unit='bytes'>0</capacity>
   <allocation unit='bytes'>0</allocation>
   <available unit='bytes'>0</available>

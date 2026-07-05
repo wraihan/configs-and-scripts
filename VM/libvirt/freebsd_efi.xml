@@ -1,6 +1,5 @@
 <domain type="kvm">
   <name>freebsd15</name>
-  <uuid>6067de6c-593b-4753-b4b4-9a52cd3fba42</uuid>
   <metadata>
     <libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0">
       <libosinfo:os id="http://freebsd.org/freebsd/15.0"/>
