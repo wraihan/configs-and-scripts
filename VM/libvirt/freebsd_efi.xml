@@ -47,7 +47,6 @@
     </controller>
     <interface type="network">
       <source network="default"/>
-      <mac address="52:54:00:fd:08:0d"/>
       <model type="virtio"/>
     </interface>
     <console type="pty"/>

@@ -52,7 +52,6 @@
     <controller type="pci" model="pcie-root-port"/>
     <interface type="network">
       <source network="default"/>
-      <mac address="52:54:00:0c:a9:0e"/>
       <model type="virtio"/>
     </interface>
     <console type="pty"/>
