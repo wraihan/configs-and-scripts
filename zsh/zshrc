@@ -1,0 +1,146 @@
+# Lokasi fail tempat sejarah disimpan
+HISTFILE=~/.zsh_history
+
+# Bilangan arahan yang disimpan dalam memori semasa sesi
+HISTSIZE=10000
+
+# Bilangan arahan yang disimpan dalam fail (HISTFILE)
+SAVEHIST=10000
+
+# Opsyen untuk menguruskan sejarah
+setopt APPEND_HISTORY     # Menambah sejarah ke fail, bukannya menindih
+setopt INC_APPEND_HISTORY  # Simpan arahan ke fail sebaik sahaja ia ditaip
+setopt HIST_IGNORE_DUPS    # Jangan simpan arahan yang sama berturut-turut
+setopt HIST_IGNORE_ALL_DUPS # Jangan simpan arahan jika ia sudah ada dalam sejarah
+setopt HIST_REDUCE_BLANKS  # Buang ruang kosong yang tidak perlu
+setopt SHARE_HISTORY       # Kongsi sejarah antara semua sesi terminal
+
+
+# Functions
+fpath=(~/myzsh $fpath)
+
+## Prompt Themes
+## (bart bigfade fade fire)
+autoload -Uz promptinit
+promptinit
+prompt bigfade1
+
+
+## Calendar
+autoload -Uz calendar
+calendar
+
+autoload -Uz calendar_edit
+autoload -Uz calendar_showdate
+
+## Calculator
+autoload -Uz zcalc
+
+
+export CONTEXT_HOME="$HOME/TEX/context/tex/texmf-linux-64"
+export TEXLIVE_HOME="$HOME/TEX/texlive/2026"
+
+# If you come from bash you might have to change your $PATH.
+export PATH="$CONTEXT_HOME/bin:$TEXLIVE_HOME/bin/x86_64-linux:$HOME/VSCode-linux-x64/bin:$HOME/bin:$HOME/.local/bin:/usr/local/bin:/opt/winboat:$PATH"
+
+export TEXLIVE_DOC="$TEXLIVE_HOME/texmf-dist/doc"
+export INFOPATH="$TEXLIVE_DOC/info:/usr/local/info:$INFOPATH"
+export MANPATH="$TEXLIVE_DOC/man:/usr/local/man:$MANPATH"
+export OSFONTDIR="$HOME/.local/share/fonts"
+
+export ZSH_DISABLE_COMPFIX="true"
+
+# Uncomment the following line if you want to disable marking untracked files
+# under VCS as dirty. This makes repository status check for large repositories
+# much, much faster.
+DISABLE_UNTRACKED_FILES_DIRTY="true"
+
+
+# You may need to manually set your language environment
+export LANG=en_US.UTF-8
+
+# Preferred editor for local and remote sessions
+#if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+#else
+#  export EDITOR='nvim'
+#fi
+
+# Compilation flags
+export ARCHFLAGS="-arch $(uname -m)"
+
+
+# Plugins
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+alias mkdir="mkdir -p"
+alias "sudo mkdir"="sudo mkdir -p"
+alias ping="ping -c3 -4"
+
+alias virsh="virsh -c qemu://arch-pcku.homemy.loc/system"
+export LIBVIRT_DEFAULT_URI="qemu://arch-pcku.homemy.loc/system"
+
+alias docker="firejail --noprofile --quiet docker"
+
+# User Systemd
+#systemctl --user import-environment PATH XDG_CACHE_HOME XDG_CONFIG_HOME
+
+# Docker
+export DOCKER_HOST=unix:///run/user/1000/docker.sock
+
+# VimTeX
+alias vim="vim --servername VIM"
+
+# Miniconda
+conda_lazy() {
+    unset -f conda_lazy
+    . "$HOME/miniconda3/etc/profile.d/conda.sh"
+    conda activate base # Jika anda mahu base diaktifkan terus
+}
+
+# Alias atau fungsi untuk panggil conda jika perlu
+conda() {
+    conda_lazy
+    conda "$@"
+}
+
+# Void Linux
+#export XDG_RUNTIME_DIR="/run/user/1000"
+#export XDG_SESSION_TYPE="wayland"
+#export LIBVA_DRIVER_NAME="radeonsi"
+
+
+# ZLE
+zmodload zsh/zle
+
+## Kawalan kepada perintah dengan ZLE
+function zle-keymap-select {
+    if [[ ${KEYMAP} == vicmd ]]; then
+        echo -ne "\e[1 q" # Kursor jadi block (Normal mode)
+    else
+        echo -ne "\e[5 q" # Kursor jadi bar (Insert mode)
+    fi
+}
+zle -N zle-keymap-select
+KEYTIMEOUT=1
+bindkey -v
+
+# Muatkan modul untuk sejarah carian
+autoload -Uz history-search-end
+zle -N history-beginning-search-backward-end history-search-end
+zle -N history-beginning-search-forward-end history-search-end
+
+# Nota: Kod kekunci mungkin berbeza mengikut emulator terminal anda.
+# Taip arahan `cat`, Enter dan tekan `Fn+Page Up` untuk tahu kod sebenar.
+bindkey '^[[5~' history-beginning-search-backward-end
+bindkey '^[[6~' history-beginning-search-forward-end
+
+## Fungsi simbol dan karakter Unicode
+# Simbol 
+autoload -Uz insert-composed-char
+zle -N insert-composed-char
+bindkey '^h' insert-composed-char
+# Unicode
+autoload -Uz insert-unicode-char
+
