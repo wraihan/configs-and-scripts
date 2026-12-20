@@ -1,0 +1,5 @@
+image=$HOME/Photos/backgrounds/digital-padlock-with-hud-virtual-screen-on-blue-background.jpg
+scaling=center
+show-failed-attempts
+ring-color=#ff00ff
+ignore-empty-password

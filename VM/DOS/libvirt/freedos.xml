@@ -1,13 +1,13 @@
-<domain type="kvm">
+<domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
   <name>freedos</name>
   <metadata>
     <libosinfo:libosinfo xmlns:libosinfo="http://libosinfo.org/xmlns/libvirt/domain/1.0">
       <libosinfo:os id="http://freedos.org/freedos/1.3"/>
     </libosinfo:libosinfo>
   </metadata>
-  <memory>1048576</memory>
-  <currentMemory>1048576</currentMemory>
-  <vcpu>2</vcpu>
+  <memory>2097152</memory>
+  <currentMemory>2097152</currentMemory>
+  <vcpu>3</vcpu>
   <os>
     <type arch="x86_64" machine="pc">hvm</type>
   </os>
@@ -68,7 +68,8 @@
     <graphics type="spice" autoport="yes" listen="0.0.0.0" defaultMode="secure">   
       <listen type="address" address="0.0.0.0"/>
     </graphics>
-    <sound model="ich6"/>
+    <sound model='sb16'/>
+    <audio id='1' type='spice'/>
     <video>
       <model type="qxl"/>
     </video>
@@ -79,4 +80,10 @@
     <label>libvirt-qemu:libvirt-qemu</label>
     <imagelabel>libvirt-qemu:libvirt-qemu</imagelabel>
   </seclabel>
+  <qemu:commandline>
+    <qemu:arg value='-device'/>
+    <qemu:arg value='adlib'/>
+    <qemu:arg value='-audio'/>
+    <qemu:arg value='spice,id=2'/>
+  </qemu:commandline>
 </domain>
